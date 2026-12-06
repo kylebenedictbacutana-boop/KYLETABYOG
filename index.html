@@ -7,7 +7,152 @@
     <title>Student Attendance System</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="locked auth-loading">
+
+<!-- SIGN IN SCREEN -->
+<div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <div class="auth-logo">🎓 AttendEase</div>
+            <p>Student Attendance Monitoring System</p>
+        </div>
+
+        <div class="auth-loader">Checking your session…</div>
+
+        <div class="auth-message" id="authMessage" role="alert" hidden></div>
+
+        <!-- Sign in -->
+        <form id="signinForm" data-auth-view="signin" hidden>
+            <h2>Welcome back 👋</h2>
+            <p class="auth-sub">Sign in to manage your students' attendance.</p>
+
+            <div class="input-group">
+                <label for="signinEmail">Email</label>
+                <input type="email" id="signinEmail" name="email"
+                       placeholder="you@school.edu" autocomplete="email" required>
+            </div>
+
+            <div class="input-group">
+                <div class="label-row">
+                    <label for="signinPassword">Password</label>
+                    <a href="#" data-show-view="forgot">Forgot password?</a>
+                </div>
+                <input type="password" id="signinPassword" name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="primary-btn auth-btn">Sign In</button>
+
+            <p class="auth-switch" data-signup-only>
+                Don't have an account?
+                <a href="#" data-show-view="signup">Create one</a>
+            </p>
+        </form>
+
+        <!-- Create account -->
+        <form id="signupForm" data-auth-view="signup" hidden>
+            <h2>Create account ✨</h2>
+            <p class="auth-sub">Start tracking attendance in minutes.</p>
+
+            <div class="input-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" name="fullName"
+                       placeholder="Enter your full name" autocomplete="name" required>
+            </div>
+
+            <div class="input-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" name="email"
+                       placeholder="you@school.edu" autocomplete="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" name="password"
+                       placeholder="At least 6 characters" minlength="6"
+                       autocomplete="new-password" required>
+            </div>
+
+            <div class="input-group">
+                <label for="signupConfirm">Confirm Password</label>
+                <input type="password" id="signupConfirm" name="confirmPassword"
+                       placeholder="Re-enter your password" minlength="6"
+                       autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="primary-btn auth-btn">Create Account</button>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="#" data-show-view="signin">Sign in</a>
+            </p>
+        </form>
+
+        <!-- Forgot password -->
+        <form id="forgotForm" data-auth-view="forgot" hidden>
+            <h2>Reset password 🔑</h2>
+            <p class="auth-sub">Enter your email and we'll send you a reset link.</p>
+
+            <div class="input-group">
+                <label for="forgotEmail">Email</label>
+                <input type="email" id="forgotEmail" name="email"
+                       placeholder="you@school.edu" autocomplete="email" required>
+            </div>
+
+            <button type="submit" class="primary-btn auth-btn">Send Reset Link</button>
+
+            <p class="auth-switch">
+                Remembered it?
+                <a href="#" data-show-view="signin">Back to sign in</a>
+            </p>
+        </form>
+
+        <!-- Set new password (from reset email) -->
+        <form id="resetForm" data-auth-view="reset" hidden>
+            <h2>Choose a new password 🔒</h2>
+            <p class="auth-sub">Enter a new password for your account.</p>
+
+            <div class="input-group">
+                <label for="resetPassword">New Password</label>
+                <input type="password" id="resetPassword" name="password"
+                       placeholder="At least 6 characters" minlength="6"
+                       autocomplete="new-password" required>
+            </div>
+
+            <div class="input-group">
+                <label for="resetConfirm">Confirm Password</label>
+                <input type="password" id="resetConfirm" name="confirmPassword"
+                       placeholder="Re-enter your password" minlength="6"
+                       autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="primary-btn auth-btn">Save Password</button>
+        </form>
+
+        <!-- Accept invite -->
+        <form id="inviteForm" data-auth-view="invite" hidden>
+            <h2>You're invited 🎉</h2>
+            <p class="auth-sub">Set a password to activate your account.</p>
+
+            <div class="input-group">
+                <label for="invitePassword">Password</label>
+                <input type="password" id="invitePassword" name="password"
+                       placeholder="At least 6 characters" minlength="6"
+                       autocomplete="new-password" required>
+            </div>
+
+            <div class="input-group">
+                <label for="inviteConfirm">Confirm Password</label>
+                <input type="password" id="inviteConfirm" name="confirmPassword"
+                       placeholder="Re-enter your password" minlength="6"
+                       autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="primary-btn auth-btn">Activate Account</button>
+        </form>
+    </div>
+</div>
 
 <div class="sidebar">
     <div class="logo">🎓 AttendEase</div>
@@ -20,8 +165,16 @@
     </nav>
 
     <div class="sidebar-bottom">
-        <p>✨ Student Management</p>
-        <small>Attendance made easier!</small>
+        <div class="user-chip">
+            <div class="user-avatar" id="userAvatar">?</div>
+            <div class="user-info">
+                <strong id="userName"></strong>
+                <small id="userEmail"></small>
+            </div>
+        </div>
+        <button type="button" class="signout-btn" id="signOutBtn">
+            ↪ Sign Out
+        </button>
     </div>
 </div>
 
@@ -30,7 +183,7 @@
     <header class="topbar">
         <div>
             <h1>ATTENDACE DASHBOARD</h1>
-            <p>Welcome! Manage your students' attendance.</p>
+            <p>Welcome, <span id="welcomeName">Teacher</span>! Manage your students' attendance.</p>
         </div>
         <div class="date-display" id="todayDate"></div>
     </header>
@@ -194,5 +347,6 @@
 </main>
 
 <script src="script.js"></script>
+<script type="module" src="auth.js"></script>
 </body>
 </html>
